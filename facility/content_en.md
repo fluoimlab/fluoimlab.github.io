@@ -1,5 +1,5 @@
 ---
-eyebrow: Instrumentation and Services
+# eyebrow: Instrumentation and Services
 title: Equipment & Services
 subtitle: The imaging systems of the facility, the services provided on them and the access procedure. Click any panel to open its detailed description.
 hero_image: img/hero.jpg

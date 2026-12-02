@@ -3,7 +3,7 @@
 # A photo is always square: the image is cropped from the centre, so any
 # source file works. Remove the line to get 5.5rem.
 portrait_size: 13rem
-eyebrow: Imaging Specialists
+# eyebrow: Imaging Specialists
 title: Team
 subtitle: Scientists, engineers and students working at the FIL.
 hero_image: img/hero.jpeg

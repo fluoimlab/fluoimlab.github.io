@@ -1,5 +1,5 @@
 ---
-eyebrow: War
+# eyebrow: War
 title: Support Ukraine
 subtitle: We are Ukrainian scientists. While we work, our country suffers from the war. Below are verified charitable foundations that accept international donations.
 ---

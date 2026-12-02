@@ -1,5 +1,5 @@
 ---
-eyebrow: Project
+eyebrow: Academic Collaboration
 title: *Mesoscopic 3D Visualization of Black Sea Marine Mammal Tissues*
 subtitle: 2026 – present
 hero_image: img/projects/phocoena_picture.jpg
@@ -39,7 +39,6 @@ To establish and validate adapted optical tissue clearing and immunofluorescence
 * Refined morphological descriptions of specialized cutaneous structures.
 
 
-
 :::figures 2
 ### Partially cleared sample of *Phocoena phocoena* skin in SPIM imaging chamber
 image: img/projects/1000014207.jpeg
@@ -53,6 +52,7 @@ ratio: 1/1
 :::
 
 
+## Team
 
 :::people
 

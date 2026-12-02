@@ -1,5 +1,5 @@
 ---
-eyebrow: Open-science
+# eyebrow: Open-science
 title: Protocols
 subtitle: Current laboratory protocols and procedures description, aimed at increasing the transparency and reproducibility of laboratory work.
 hero_image: img/hero.jpeg

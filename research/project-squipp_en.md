@@ -1,5 +1,5 @@
 ---
-eyebrow: Project
+eyebrow: Student Project
 title: *SQUIPP*
 subtitle: 2026 – present
 hero_image: img/projects/DoLP.png

@@ -1,5 +1,5 @@
 ---
-eyebrow: Scientific Output
+# eyebrow: Scientific Output
 title: Research
 subtitle: Current laboratory projects, publications, open-source software and conference activity.
 hero_image: img/hero.png

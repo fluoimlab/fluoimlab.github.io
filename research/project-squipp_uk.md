@@ -1,5 +1,5 @@
 ---
-eyebrow: Проєкт
+eyebrow: Студентський проєкт
 title: *SQUIPP*
 subtitle: 2026 – теперішній час
 hero_image: img/projects/DoLP.png
