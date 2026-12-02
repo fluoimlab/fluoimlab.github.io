@@ -133,7 +133,7 @@ fluoimlab.github.io/
 python3 -m http.server 8000
 ```
 
-Потім відкрийте у браузері адресу **http://localhost:8000**
+Потім відкрийте у браузері адресу http://localhost:8000
 
 Щоб зупинити сервер — натисніть `Ctrl + C` у терміналі.
 

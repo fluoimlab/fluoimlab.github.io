@@ -72,6 +72,15 @@ image: img/projects/goldin.jpg
 email: goldin@izan.kiev.ua
 orcid: https://orcid.org/0000-0001-6118-1384
 
+### *Людмила Ющенко*
+
+role: Гістолог
+affiliation: Київський національний університет ім. Т.Г. Шевченка, ННЦ “Інститут біології та медицини”
+specialty: *MSc · збір зразків, візуалізація*
+image: img/projects/Yushchenko.jpg
+email: silva1192@gmail.com
+orcid: https://orcid.org/0009-0004-3488-9087
+
 ### *Валерія Устименко*
 role: Спеціалістка з підготовки зразків
 affiliation: FIL

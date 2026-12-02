@@ -73,6 +73,15 @@ image: img/projects/goldin.jpg
 email: goldin@izan.kiev.ua
 orcid: https://orcid.org/0000-0001-6118-1384
 
+### *Liudmyla Yushchenko*
+
+role: Histologist
+affiliation: Taras Shevchenko National University of Kyiv, ESC “Institute of Biology and Medicine”
+specialty: *MSc · Sample Collection, Imaging*
+image: img/projects/Yushchenko.jpg
+email: silva1192@gmail.com
+orcid: https://orcid.org/0009-0004-3488-9087
+
 ### *Valeriia Ustymenko*
 role: Sample Processing Specialist
 affiliation: FIL
