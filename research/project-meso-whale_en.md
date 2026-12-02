@@ -64,6 +64,15 @@ image: img/projects/Otriazhyi.jpg
 email: otriazhyi.pavlo@gmail.com
 orcid: https://orcid.org/0000-0001-5406-5772
 
+### *Pavlo Gol'din*
+
+role: Scientific Advisor
+affiliation: Schmalhausen Institute of Zoology
+specialty: *D. Sci., Prof. · Sample Collection, Conceptualisation & Interpretation*
+image: img/projects/goldin.jpg
+email: goldin@izan.kiev.ua
+orcid: https://orcid.org/0000-0001-6118-1384
+
 ### *Valeriia Ustymenko*
 role: Sample Processing Specialist
 affiliation: FIL

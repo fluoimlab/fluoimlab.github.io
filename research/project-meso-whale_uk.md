@@ -63,6 +63,15 @@ image: img/projects/Otriazhyi.jpg
 email: otriazhyi.pavlo@gmail.com
 orcid: https://orcid.org/0000-0001-5406-5772
 
+### *Павло Гольдін*
+
+role: Науковий консультант
+affiliation: Інститут зоології ім. І. І. Шмальгаузена НАН України
+specialty: *D. Sci., Prof. · збір зразків, концептуалізація дослідження & інтерпретація даних*
+image: img/projects/goldin.jpg
+email: goldin@izan.kiev.ua
+orcid: https://orcid.org/0000-0001-6118-1384
+
 ### *Валерія Устименко*
 role: Спеціалістка з підготовки зразків
 affiliation: FIL
