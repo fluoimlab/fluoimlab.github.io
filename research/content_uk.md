@@ -13,7 +13,7 @@ hero_caption: Основний білок мієліну, цитоплазмат
 
 :::cards wide
 ### *Мезоскопічна 3D-візуалізація тканин морських ссавців Чорного моря*
-tag: Активний
+tag: Академічна колаборація
 meta: 2026 – теперішній час
 image: img/projects/phocoena_picture_crop.jpg
 page: project-meso-whale
@@ -21,7 +21,7 @@ page: project-meso-whale
 Розробка та валідація протоколів оптичного просвітлення тканин та імунофарбування для мезоскопічної об'ємної візуалізації фіксованих тканин морських ссавців
 
 ### *Super Quantitative Ultra-Impressive Polarization Platform/SQUIPP*
-tag: Активний
+tag: Студентський проєкт
 meta: 2026 – теперішній час
 image: img/projects/DoLP.png
 page: project-squipp

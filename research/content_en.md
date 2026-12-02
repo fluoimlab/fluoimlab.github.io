@@ -13,7 +13,7 @@ hero_caption: myelin basic protein, cytoplasmic glial cell protein S100 & nuclei
 
 :::cards wide
 ### *Mesoscopic 3D Visualization of Black Sea Marine Mammal Tissues*
-tag: Active
+tag: Academic Collaboration
 meta: 2026 – present
 image: img/projects/phocoena_picture_crop.jpg
 page: project-meso-whale
@@ -21,7 +21,7 @@ page: project-meso-whale
 Development and validation of optical tissue clearing and immunostaining protocols for mesoscopic volumetric imaging of fixed marine mammal tissues
 
 ### *Super Quantitative Ultra-Impressive Polarization Platform/SQUIPP*
-tag: Active
+tag: Student Project
 meta: 2026 – present
 image: img/projects/DoLP.png
 page: project-squipp
