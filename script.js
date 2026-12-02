@@ -40,6 +40,7 @@
       register: 'Реєстрація',
       readMore: 'Детальніше',
       doi: 'DOI',
+      alerts: { note: 'Примітка', tip: 'Порада', important: 'Важливо', warning: 'Увага', caution: 'Обережно' },
       toTop: 'Догори',
       back: 'Повернутися до розділу',
       readPost: 'Читати допис',
@@ -69,6 +70,7 @@
       register: 'Register',
       readMore: 'Read more',
       doi: 'DOI',
+      alerts: { note: 'Note', tip: 'Tip', important: 'Important', warning: 'Warning', caution: 'Caution' },
       toTop: 'Top',
       back: 'Back to section',
       readPost: 'Read the post',
@@ -185,7 +187,50 @@
   function md(text) {
     if (!text) return '';
     var store = [];
-    return restoreMath(marked.parse(extractMath(text, store), { gfm: true, breaks: false }), store);
+    return renderAlerts(restoreMath(marked.parse(extractMath(text, store), { gfm: true, breaks: false }), store));
+  }
+
+  /* GitHub-style alerts — an ordinary quote whose first line is a marker:
+
+       > [!NOTE]
+       > Text of the note.
+
+     Markers: NOTE, TIP, IMPORTANT, WARNING, CAUTION. A quote without a marker
+     stays an ordinary quote. */
+  var ALERT_ICONS = {
+    note: '<circle cx="8" cy="8" r="6.25"/><path d="M8 7.25v4"/><circle cx="8" cy="4.9" r="0.4" fill="currentColor"/>',
+    tip: '<path d="M5.5 10.5c-1.2-.9-2-2.3-2-3.8a4.5 4.5 0 0 1 9 0c0 1.5-.8 2.9-2 3.8v1h-5z"/><path d="M6 13.75h4"/>',
+    important: '<path d="M2.25 2.75h11.5v8.5h-6.5l-3 2.5v-2.5h-2z"/><path d="M8 4.75v3.5"/><circle cx="8" cy="9.6" r="0.4" fill="currentColor"/>',
+    warning: '<path d="M8 1.9 14.6 13.6H1.4z"/><path d="M8 6.25v3.5"/><circle cx="8" cy="11.6" r="0.4" fill="currentColor"/>',
+    caution: '<path d="M5.4 1.75h5.2l3.65 3.65v5.2l-3.65 3.65H5.4L1.75 10.6V5.4z"/><path d="M8 4.75v3.75"/><circle cx="8" cy="10.9" r="0.4" fill="currentColor"/>'
+  };
+
+  function renderAlerts(html) {
+    if (html.indexOf('[!') < 0) return html;
+    var box = document.createElement('template');
+    box.innerHTML = html;
+    Array.prototype.forEach.call(box.content.querySelectorAll('blockquote'), function (quote) {
+      var first = quote.firstElementChild;
+      if (!first || first.tagName !== 'P' || !first.firstChild || first.firstChild.nodeType !== 3) return;
+      var m = /^\s*\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\][ \t]*\n?/i.exec(first.firstChild.nodeValue);
+      if (!m) return;
+      var kind = m[1].toLowerCase();
+      first.firstChild.nodeValue = first.firstChild.nodeValue.slice(m[0].length);
+      if (!first.firstChild.nodeValue) {
+        first.firstChild.remove();
+        if (first.firstChild && first.firstChild.nodeName === 'BR') first.firstChild.remove();
+      }
+      if (!first.textContent.trim() && !first.querySelector('img')) first.remove();
+
+      var alert = document.createElement('div');
+      alert.className = 'alert alert-' + kind;
+      alert.setAttribute('role', 'note');
+      alert.innerHTML = '<p class="alert-title"><svg class="alert-icon" viewBox="0 0 16 16" aria-hidden="true">' +
+        ALERT_ICONS[kind] + '</svg>' + esc(t('alerts')[kind]) + '</p>';
+      while (quote.firstChild) alert.appendChild(quote.firstChild);
+      quote.replaceWith(alert);
+    });
+    return box.innerHTML;
   }
 
   function mdInline(text) {
@@ -461,6 +506,9 @@
             '<h3 class="person-name">' + mdInline(item.title) + '</h3>' +
             (p.role ? '<span class="tag">' + esc(p.role) + '</span>' : '') +
           '</div>' +
+          /* `affiliation:` — the institution, shown between the name and the
+             specialty. The misspelt `affilation:` is accepted as well. */
+          ((p.affiliation || p.affilation) ? '<p class="person-affiliation">' + mdInline(p.affiliation || p.affilation) + '</p>' : '') +
           (p.specialty ? '<p class="person-specialty">' + mdInline(p.specialty) + '</p>' : '') +
           (item.body ? '<div class="person-bio prose">' + md(item.body) + '</div>' : '') +
           (links.length ? '<div class="person-links">' + links.join('<span class="sep">/</span>') + '</div>' : '') +
@@ -536,19 +584,24 @@
       var p = item.props;
       var image = p.image ? resolvePath(safeUrl(p.image), base) : '';
       var links = [];
+      /* The whole entry opens the paper: the DOI if there is one, otherwise
+         the `url:` line. That link is marked as the primary one, and CSS
+         stretches it over the entry. */
+      var primary = p.doi ? 'doi' : (p.url ? 'url' : '');
+      var primaryClass = ' class="publication-primary"';
       if (p.doi) {
         var doiUrl = /^https?:/i.test(p.doi) ? p.doi : 'https://doi.org/' + p.doi.replace(/^doi:\s*/i, '');
-        links.push('<a href="' + esc(safeUrl(doiUrl)) + '" target="_blank" rel="noopener noreferrer">' + t('doi') + '</a>');
+        links.push('<a href="' + esc(safeUrl(doiUrl)) + '"' + primaryClass + ' target="_blank" rel="noopener noreferrer">' + t('doi') + '</a>');
       }
-      if (p.url) links.push('<a href="' + esc(safeUrl(p.url)) + '" target="_blank" rel="noopener noreferrer">' + esc(p.url_label || 'Full text') + '</a>');
+      if (p.url) links.push('<a href="' + esc(safeUrl(p.url)) + '"' + (primary === 'url' ? primaryClass : '') + ' target="_blank" rel="noopener noreferrer">' + esc(p.url_label || 'Full text') + '</a>');
       if (p.pdf) links.push('<a href="' + esc(resolvePath(safeUrl(p.pdf), base)) + '" target="_blank" rel="noopener noreferrer">PDF</a>');
       if (p.data) links.push('<a href="' + esc(safeUrl(p.data)) + '" target="_blank" rel="noopener noreferrer">' + esc(p.data_label || 'Dataset') + '</a>');
 
-      return '<article class="publication">' +
+      return '<article class="publication' + (primary ? ' publication-linked' : '') + '">' +
         (image ? '<figure class="publication-thumb"><img src="' + esc(image) + '" alt="" loading="lazy"></figure>' : '') +
         '<div class="publication-main">' +
-          (p.authors ? '<p class="publication-authors">' + mdInline(p.authors) + '</p>' : '') +
           '<h3 class="publication-title">' + mdInline(item.title) + '</h3>' +
+          (p.authors ? '<p class="publication-authors">' + mdInline(p.authors) + '</p>' : '') +
           '<p class="publication-source">' +
             (p.journal ? '<em>' + mdInline(p.journal) + '</em>' : '') +
             (p.volume ? ' ' + mdInline(p.volume) : '') +
@@ -779,13 +832,15 @@
     return '<div class="posts">' + rows + '</div>';
   };
 
-  /* :::note — callout box. Use `:::note warning` for a red accent. */
+  /* :::note — the old way of writing a note, kept so that older pages do not
+     break. It is drawn exactly like a `> [!NOTE]` alert (see renderAlerts);
+     `:::note warning` becomes WARNING, `:::note success` becomes TIP. */
   renderers.note = function (items, flags) {
     var body = items.map(function (item) {
       return (item.title ? '### ' + item.title + '\n\n' : '') + item.body;
     }).join('\n\n');
-    var tone = flags.indexOf('warning') >= 0 ? ' note-warning' : (flags.indexOf('success') >= 0 ? ' note-success' : '');
-    return '<aside class="note' + tone + '"><div class="prose">' + md(body) + '</div></aside>';
+    var kind = flags.indexOf('warning') >= 0 ? 'WARNING' : (flags.indexOf('success') >= 0 ? 'TIP' : 'NOTE');
+    return '<div class="prose">' + md('> [!' + kind + ']\n' + body.replace(/^/gm, '> ')) + '</div>';
   };
 
   /* :::steps — numbered procedure */
@@ -1382,7 +1437,6 @@
         var base = sectionId;
         content.className = 'content content-' + sectionId + (pageId ? ' content-detail' : '');
         content.innerHTML =
-          (pageId ? renderBackLink(sectionId) : '') +
           renderPageHeader(parsed.data, base) +
           '<div class="page-body">' + renderBlocks(splitBlocks(parsed.body), base) + '</div>';
         applyPageStyle(content, parsed.data);
@@ -1432,20 +1486,6 @@
     var bar = $('#topbar');
     var offset = (bar ? bar.offsetHeight : 0) + 24;
     jumpTo(el.getBoundingClientRect().top + window.pageYOffset - offset);
-  }
-
-  /* "Back to section" link shown at the top of every detail page.
-     The label is taken from the main menu, so nothing has to be configured. */
-  function renderBackLink(sectionId) {
-    var entry = state.nav.filter(function (link) {
-      return link.target.split(/[/:]/)[0] === sectionId;
-    })[0];
-    var label = entry ? entry.label : t('back');
-    return '<div class="back-bar">' +
-      '<a class="back-link" href="#' + esc(sectionId) + '">' +
-        '<span aria-hidden="true">←</span> ' + esc(label) +
-      '</a>' +
-    '</div>';
   }
 
   // ===========================================================================

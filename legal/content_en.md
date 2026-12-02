@@ -77,7 +77,6 @@ in this section.*
 | Data delivery formats | *specify* |
 | Authorship and acknowledgement | *specify how the facility should be cited* |
 
-:::note
-If you cannot find the document you need, write to us and we will send it
-by email.
-:::
+> [!NOTE]
+> If you cannot find the document you need, write to us and we will send it
+> by email.

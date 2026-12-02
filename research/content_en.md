@@ -9,34 +9,25 @@ hero_caption: myelin basic protein, cytoplasmic glial cell protein S100 & nuclei
 <!-- The `page:` line opens a separate project page.
      For example, `page: project-1` opens research/project-1_en.md -->
 
-<!-- 
 ## Current Projects
 
 :::cards wide
-### *Project title 1*
+### *Mesoscopic 3D Visualization of Black Sea Marine Mammal Tissues*
 tag: Active
-meta: 2024 – present · *funding source*
-image: img/paper-1.svg
-page: project-1
+meta: 2026 – present
+image: img/projects/phocoena_picture_crop.jpg
+page: project-meso-whale
 
-*Project description: goals, objectives, expected outcomes.*
+Development and validation of optical tissue clearing and immunostaining protocols for mesoscopic volumetric imaging of fixed marine mammal tissues
 
-### *Project title 2*
+### *Super Quantitative Ultra-Impressive Polarization Platform/SQUIPP*
 tag: Active
-meta: 2023 – present · *funding source*
-image: img/paper-2.svg
-page: project-2
+meta: 2026 – present
+image: img/projects/DoLP.png
+page: project-squipp
 
-*Project description.*
-
-### *Completed project title*
-tag: Completed
-meta: 2021 – 2023 · *funding source*
-image: img/dataset.svg
-page: project-3
-
-*Project description and outcomes.*
-::: -->
+Cost-effective hardware-and-software system for quantitative polarization imaging of unstained biological tissues
+:::
 
 ## Dataset Gallery
 
@@ -46,7 +37,7 @@ page: project-3
      Images are shown two per row, as squares. -->
 
 :::gallery
-### Neuronal calcium sensors translocation in the live neurons
+### Neuronal calcium sensor translocation in live neurons
 image: img/data/24_03_14_04.png
 link: https://zenodo.org/records/16950322
 
@@ -56,22 +47,47 @@ Hippocalcin translocation in response to LTD-inducing iontophoretic NMDA applica
 image: img/data/psf_v0.png
 link: https://doi.org/10.48788/DVUA/Q8I551
 
-Experimental estimation of the PSD and resolution of the L-SPIM v0 setup.
+Experimental estimation of the PSF and resolution of the L-SPIM v0 setup.
 
 :::
 
-## Publications
+## Team Publications
 
 <!-- Every `###` is a new publication. -->
 
 :::publications
-### *Local Iontophoretic Application for Pharmacological Induction of Long-Term Synaptic Depression*
-authors: *B. Olifirov, O. Fedchenko (Hrubiian), A. Dovgan, D. Babets, V. Krotov, V. Cherkas and P. Belan*
+
+### *Training as Infrastructure for Biological Data Science in Wartime Ukraine*
+
+authors: *T. Oleksyk, L. Isakova, Ye. Haiovych, O. Kurutsa, S. Vronskiy, **B. Olifirov**, O. Mezhenskyi, A.Horlova, D. Zavadska, V. Vasylieva, H. Crowell, W. Wolfsberger, R. Guigó, W. Huber, S. Mangul & F. Kondrashov on behalf of the UBDS³ Faculty Consortium*
+journal: Nature Genetics
+year: 2026
+doi: 10.1038/s41588-026-02702-y
+image: img/pub/2026_UBDS.png
+
+### *Ceftriaxone Has a Similar Effect on Astrocytic and Neuronal GLT-1 Distribution After Mild Traumatic Brain Injury*
+
+authors: *Ya. Naumenko, **B. Olifirov**, I. Yuryshynets, T. Pivneva*
+journal: Biochemical and Biophysical Research Communications
+year: 2026
+doi: 10.1016/j.bbrc.2026.153895
+image: img/pub/2026_TBI.png
+
+### *Whole-Mount Immunostaining for the Visual Separation of A- and C-Fibers in the Study of the Sciatic Nerve*
+
+authors: ***V. Ustymenko**, T. Pivneva, V. Medvediev, P. Belan, N. Voitenko*
 journal: Bio-protocol
-volume: *15(11): e5338*
+year: 2025
+doi: 10.21769/bioprotoc.5529
+image: img/pub/2025_axo-protocol.png
+
+### *Local Iontophoretic Application for Pharmacological Induction of Long-Term Synaptic Depression*
+
+authors: ***B. Olifirov**, **O. Fedchenko (Hrubiian)**, A. Dovgan, D. Babets, V. Krotov, V. Cherkas and P. Belan*
+journal: Bio-protocol
 year: 2025
 doi: 10.21769/BioProtoc.5338
-image: img/pub/2025_bio-protocol.png
+image: img/pub/2025_iono-protocol.png
 
 <!-- ### *Article title*
 authors: *Surname A., Surname B.*
@@ -100,13 +116,35 @@ tag: Image Analysis -->
 
 ## Open-Source Software
 
-| Name | Description | Repository |
-|------|-------------|------------|
-| *domb-napari* | *napari plugin for analyzing fluorescence-labeled proteins redistribution* | [GitHub](https://github.com/wisstock/domb-napari) |
-| *hipocount-napari* | *Quantitative analysis of immunofluorescence images of hippocampal slices* | [GitHub](https://github.com/wisstock/hipocount-napari) |
 
-<!-- ## Defended Theses
+:::links
+### `domb-napari`
+url: https://github.com/wisstock/domb-napari
+meta: napari plugin
 
-| Year | Author | Title | Degree |
-|------|--------|-------|--------|
-| *2024* | *First Last Name* | *Thesis title* | *PhD* | -->
+Analysis of redistribution and interaction (3-cube E-FRET) of fluorescence-labeled proteins in widefield time-lapse acquisitions
+
+### `hipocount-napari`
+url: https://github.com/wisstock/hipocount-napari
+meta: napari plugin
+
+Quantitative analysis of immunofluorescence images of hippocampal slices
+
+### `kinetofluo-napari`
+url: https://github.com/wisstock/kinetofluo-napari
+meta: napari plugin
+
+Detection of intracellular DNA-containing compartments
+
+### `spectra-spin-napari`
+url: https://github.com/wisstock/spectra-spin-napari
+meta: napari plugin
+
+Hyperspectral reconstruction of spinning-disk spectral microscopy data
+
+### `spectra-spin`
+url: https://github.com/wisstock/spectra-spin
+meta: data reconstruction
+
+Spinning-disk confocal for hyperspectral imaging
+:::

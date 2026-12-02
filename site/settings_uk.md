@@ -20,8 +20,8 @@ logo: assets/logo.png
 logo_size: 3rem
 tagline: Київський академічний університет & Київський авіаційний інститут
 home: about
-cta_label: Зв'язатися
-cta_link: mailto:fil@kau.edu.ua
+# cta_label: Зв'язатися
+# cta_link: mailto:fil@kau.edu.ua
 email: fil@kau.edu.ua
 phone:
 address: Вул. Любомира Гузара, 1К12, Київ, 02000
@@ -29,7 +29,7 @@ footer: on
 copyright: © {year} FIL — Лабораторія флуоресцентної візуалізації
 partners_label: Лабораторія є частиною
 partners_logo_size: 3rem
-# collaborators_label: Організації-партнери та співпраця
+collaborators_label: Партнери та колаборатори
 collaborators_logo_size: 3rem
 ---
 
@@ -88,17 +88,14 @@ size: 4.5rem
      Другий рядок логотипів під першим: той самий формат, інший відтінок тла.
      Заповніть назви й приберіть рядки коментаря нижче, щоб рядок з'явився. -->
 
-
-<!-- :::collaborators
-### Назва організації-партнера
-url: https://example.org
+:::collaborators
+### Інститут фізіології ім. О. О. Богомольця НАН України
+url: https://biph.kiev.ua/
 image: img/biph.jpeg
 size: 6rem
 
-### Ще один партнер
-url: https://example.org
+### Інститут зоології ім. І. І. Шмальгаузена НАН України
+url: https://www.izan.kiev.ua/index.htm
 image: img/shiz.jpeg
 size: 6rem
-::: -->
-
-
+:::

@@ -20,8 +20,8 @@ logo: assets/logo.png
 logo_size: 3rem
 tagline: Kyiv Academic University & Kyiv Aviation Institute
 home: about
-cta_label: Connect
-cta_link: mailto:fil@kau.edu.ua
+# cta_label: Connect
+# cta_link: mailto:fil@kau.edu.ua
 email: fil@kau.edu.ua
 phone:
 address: Liubomyra Huzara Ave, 1К12, Kyiv, 02000
@@ -29,7 +29,7 @@ footer: on
 copyright: © {year} FIL — Fluorescence Imaging Laboratory
 partners_label: The laboratory is part of
 partners_logo_size: 3rem
-# collaborators_label: Partner organisations and colaborations
+collaborators_label: Partners and collaborators
 collaborators_logo_size: 3rem
 ---
 
@@ -91,15 +91,15 @@ size: 4.5rem
      Fill in the names and remove the comment lines below to show the row. -->
 
 
-<!-- :::collaborators
-### Partner organisation name
-url: https://example.org
+:::collaborators
+### Bogomoletz Institute of Physiology
+url: https://biph.kiev.ua/en/Main_Page
 image: img/biph.jpeg
 size: 6rem
 
-### Another partner
-url: https://example.org
+### Schmalhausen Institute of Zoology
+url: https://www.izan.kiev.ua/eng/index.htm
 image: img/shiz.jpeg
 size: 6rem
-::: -->
+:::
 

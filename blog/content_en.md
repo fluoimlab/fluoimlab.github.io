@@ -43,8 +43,7 @@ author: *Author name*
 *Short teaser for the post.*
 :::
 
-:::note
-To add a new post, create the files `blog/name_uk.md` and `blog/name_en.md` and
-add a `###` entry at the top of the list above. Detailed instructions are in the
-README file.
-:::
+> [!NOTE]
+> To add a new post, create the files `blog/name_uk.md` and `blog/name_en.md` and
+> add a `###` entry at the top of the list above. Detailed instructions are in the
+> README file.

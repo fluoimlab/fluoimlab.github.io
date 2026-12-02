@@ -55,12 +55,19 @@
   --glass: rgba(19, 19, 19, 0.72);
   --partners-band: var(--surface-container-high);
   --collaborators-band: var(--surface-container);
-  /* Logos are drawn for white paper, so they keep a light plate of their own.
-     Slightly off-white in the dark theme, to avoid a glaring block. */
-  --partner-plate: #f1f4f3;
+  /* Logos are drawn for white paper, so they keep a white plate of their own.
+     Pure white, so the edges of a logo file with a white background merge
+     into the plate instead of showing as a frame. */
+  --partner-plate: #ffffff;
   --partner-plate-hover: #ffffff;
   --partner-plate-border: rgba(0, 0, 0, 0.10);
   --image-adjust: none;
+  /* Alert colours (> [!NOTE] etc.) — GitHub's palette for dark mode. */
+  --alert-note: #4493f8;
+  --alert-tip: #3fb950;
+  --alert-important: #ab7df8;
+  --alert-warning: #d29922;
+  --alert-caution: #f85149;
 }
 
 /* --------------------------------------------------------------------------
@@ -115,6 +122,11 @@
   --partner-plate-hover: #ffffff;
   --partner-plate-border: var(--outline-variant);
   --image-adjust: none;
+  --alert-note: #0969da;
+  --alert-tip: #1a7f37;
+  --alert-important: #8250df;
+  --alert-warning: #9a6700;
+  --alert-caution: #d1242f;
 }
 
 /* --------------------------------------------------------------------------
@@ -258,7 +270,6 @@ pre code { background: none; border: 0; padding: 0; }
 
 .page-body > .prose:first-child h2:first-child,
 .card-text h2:first-child,
-.note h2:first-child,
 .person-bio h2:first-child,
 .event-body h2:first-child,
 .publication-body h2:first-child,
@@ -605,7 +616,10 @@ body.menu-open .menu-scrim { opacity: 1; pointer-events: auto; }
 
 .hero-inner {
   width: 100%;
-  max-width: var(--max-width);
+  /* The top bar and the page body are --max-width wide *including* their side
+     padding. The hero already has that padding, so its text column is narrower
+     by the same amount — this keeps logo, title and body text on one line. */
+  max-width: calc(var(--max-width) - 2 * var(--margin-page));
   margin: 0 auto;
 }
 
@@ -613,7 +627,7 @@ body.menu-open .menu-scrim { opacity: 1; pointer-events: auto; }
 
 .hero-caption {
   width: 100%;
-  max-width: var(--max-width);
+  max-width: calc(var(--max-width) - 2 * var(--margin-page));
   margin: 2.5rem auto 0;
   font-family: var(--font-technical);
   font-size: 0.6875rem;
@@ -897,6 +911,17 @@ body.menu-open .menu-scrim { opacity: 1; pointer-events: auto; }
   margin: 0.5rem 0 0;
 }
 
+.person-affiliation {
+  font-family: var(--font-technical);
+  font-size: 0.875rem;
+  color: var(--on-surface);
+  margin: 0.5rem 0 0;
+}
+
+/* With an affiliation above it, the specialty sits closer, so the two lines
+   read as one caption. Without one, nothing changes. */
+.person-affiliation + .person-specialty { margin-top: 0.2rem; }
+
 .person-bio { margin-top: 0.75rem; max-width: 70ch; }
 .person-bio p { font-size: 0.9375rem; margin-bottom: 0.5rem; }
 .person-bio p:last-child { margin-bottom: 0; }
@@ -1008,6 +1033,18 @@ body.menu-open .menu-scrim { opacity: 1; pointer-events: auto; }
 }
 
 .publication:hover { background: var(--surface-container-low); }
+
+/* A click anywhere on the entry opens the paper (DOI, or `url:`): the primary
+   link is stretched over the whole entry. Other links stay clickable above it. */
+.publication-linked { position: relative; cursor: pointer; }
+.publication-linked .publication-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.publication-linked a:not(.publication-primary) { position: relative; z-index: 2; }
+.publication-linked:hover .publication-title { color: var(--primary); }
 .publication:not(:has(.publication-thumb)) { grid-template-columns: 1fr; }
 
 .publication-thumb {
@@ -1025,7 +1062,7 @@ body.menu-open .menu-scrim { opacity: 1; pointer-events: auto; }
   font-family: var(--font-technical);
   font-size: 0.8125rem;
   color: var(--on-surface-variant);
-  margin: 0 0 0.4rem;
+  margin: 0 0 0.6rem;
 }
 
 .publication-title {
@@ -1482,18 +1519,45 @@ div.math,
 /* --------------------------------------------------------------------------
    19. Notes, steps, contact list
    -------------------------------------------------------------------------- */
-.note {
-  border: 1px solid var(--outline-variant);
-  border-left: 2px solid var(--primary);
-  border-radius: var(--radius);
-  background: var(--surface-container-low);
-  padding: 1.5rem var(--component-padding);
+/* GitHub-style alerts: > [!NOTE], > [!TIP], > [!IMPORTANT], > [!WARNING],
+   > [!CAUTION]. A coloured bar on the left, a coloured title with an icon,
+   ordinary text below — no box, no background. */
+.alert {
+  --alert-color: var(--alert-note);
+  margin: 0 0 1rem;
+  padding: 0.5rem 1rem;
+  border-left: 0.25rem solid var(--alert-color);
+  color: inherit;
+}
+.alert-tip { --alert-color: var(--alert-tip); }
+.alert-important { --alert-color: var(--alert-important); }
+.alert-warning { --alert-color: var(--alert-warning); }
+.alert-caution { --alert-color: var(--alert-caution); }
+
+.alert > :last-child { margin-bottom: 0; }
+
+.alert .alert-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.5rem;
+  font-family: var(--font-technical);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1.25;
+  color: var(--alert-color);
 }
 
-.note-warning { border-left-color: var(--error); }
-.note-success { border-left-color: var(--secondary); }
-.note .prose { max-width: none; }
-.note p:last-child { margin-bottom: 0; }
+.alert-icon {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 
 .steps {
   list-style: none;
@@ -1833,11 +1897,25 @@ a.partner-plate:focus-visible {
     padding: 0.5rem var(--margin-page) 1.5rem;
     background: var(--surface-container-low);
     border-bottom: 1px solid var(--outline-variant);
-    transform: translateY(-120%);
-    transition: transform var(--transition);
+    /* The bar's backdrop blur makes it the reference box for this fixed
+       panel, so a fixed -120% did not always clear it: with a short menu the
+       bottom of the panel stayed visible as a grey strip over the logo.
+       Shifting by the full height plus the bar, and hiding the closed panel,
+       keeps it out of sight whatever the number of menu items. */
+    transform: translateY(calc(-100% - var(--topbar-height) - 2px));
+    visibility: hidden;
+    transition: transform var(--transition), visibility 0s linear 180ms;
   }
 
-  body.menu-open .nav { transform: translateY(0); }
+  body.menu-open .nav {
+    transform: translateY(0);
+    visibility: visible;
+    transition: transform var(--transition), visibility 0s;
+  }
+
+  /* The menu panel leaves the row, so the buttons are pushed to the right
+     edge explicitly — the menu button always sits in the corner. */
+  .nav + .topbar-actions { margin-left: auto; }
 
   .nav-link {
     padding: 1rem 0;
@@ -1910,7 +1988,7 @@ a.partner-plate:focus-visible {
    24. Print
    -------------------------------------------------------------------------- */
 @media print {
-  .topbar, .footer-nav, .menu-scrim, .support-banner, .back-bar { display: none; }
+  .topbar, .footer-nav, .menu-scrim, .support-banner { display: none; }
   .partner-plate { border-color: #ccc; }
   body { background: #fff; color: #000; }
   .main { padding-top: 0; }

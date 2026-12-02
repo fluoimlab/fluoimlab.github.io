@@ -6,9 +6,8 @@ hero_image: img/spim.jpg
 hero_caption: Light sheet in FITC solution · FIL
 ---
 
-:::note
-This setup is currently under active development; technical specifications and instrument availability are subject to change. Please contact us for up-to-date information.
-:::
+> [!NOTE]
+> This setup is currently under active development; technical specifications and instrument availability are subject to change. Please contact us for up-to-date information.
 
 :::figures
 ### L-SPIM v0 setup

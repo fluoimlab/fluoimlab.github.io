@@ -53,7 +53,6 @@ Invite Ukrainian researchers to collaborate, provide access to equipment,
 literature and travel grants.
 :::
 
-:::note
-The list of foundations is maintained by the laboratory team. To suggest a
-change, please contact us.
-:::
+> [!NOTE]
+> The list of foundations is maintained by the laboratory team. To suggest a
+> change, please contact us.

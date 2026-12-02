@@ -35,6 +35,5 @@ see the [Team](team) page.*
 *The main outcomes. Links to the papers are listed in the
 publications section of the [Research](research) page.*
 
-:::note
-*If the protocol is open to collaboration, say so here and give a contact.*
-:::
+> [!NOTE]
+> *If the protocol is open to collaboration, say so here and give a contact.*

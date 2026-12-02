@@ -12,67 +12,20 @@
 # ---------------------------------------------------------------------------
 eyebrow:
 title: Let's take a look together
-subtitle: FIL serves as a center of expertise and technological development in advanced fluorescence microscopy, specializing in volumetric imaging and quantitative image analysis for both fundamental and applied research.
+subtitle: FIL provides expertise and technological development in advanced light microscopy, specializing in fluorescence imaging and quantitative image analysis to support fundamental and applied research.
 hero_image: img/hero.png
 hero_alt: Fluorescence microscopy composite image
 hero_caption: Neurofilaments & NUCLEI in the rat sciatic nerve · confocal microscopy · Yu. Dobropolska (2020)
 ---
 
-<!-- HEADLINE NUMBERS. Every `###` is a new number, the line below is its label. -->
 
-<!-- :::metrics
-### 15+
-Imaging Modalities
-
-### 24/7
-Facility Access
-
-### 50 nm
-Lateral Resolution
-
-### 6
-Research Directions
-::: -->
 
 ## Fluorescence Imaging Laboratory
 
-FIL is a joint unit of the Department of Biomedicine and Neurosciences of the Kyiv Academic University and Department of Biotechnology of the Kyiv Aviation Institute and specializes in the development and application of modern methods
-fluorescence microscopy for the study of biological systems. We combine
-advanced visualization technologies with modern approaches to image analysis,
-to answer fundamental and applied scientific questions.
+FIL is a joint unit of the Department of Biomedicine and Neurosciences at the Kyiv Academic University and the Department of Biotechnology at the Kyiv Aviation Institute. The laboratory specializes in developing and applying advanced fluorescence microscopy methods to study biological systems, integrating cutting-edge imaging technologies with modern quantitative image analysis to address both fundamental and applied research questions.
 
-The laboratory operates as an open resource: we provide instrument access,
-methodological support and training for researchers from other institutions.
+Operating as an open-access core facility, FIL provides external researchers with equipment access, methodological support, and hands-on training. The laboratory welcomes collaborations and participation in joint research projects, actively seeking new academic and industry partners.
 
-<!-- CARDS. Every `###` starts a new card.
-     Lines such as `tag:` and `image:` are card properties (see README). -->
-
-<!-- :::cards
-### Fluorescence Microscopy
-tag: Imaging
-image: img/facility.svg
-
-Confocal, widefield and epi-fluorescence microscopy of fixed and living
-samples, multi-channel acquisition and z-stacks.
-
-### Image Analysis
-tag: Computation
-
-Development and application of software for processing, segmentation and
-quantitative analysis of microscopy images.
-
-### Calcium Imaging
-tag: Physiology
-
-Investigation of intracellular calcium dynamics using chemical and genetically
-encoded sensors.
-
-### Spectral Analysis
-tag: Methods
-
-Spectral deconvolution and linear unmixing for separating overlapping
-fluorophores.
-::: -->
 
 <!-- A MOSAIC OF IMAGES across the full page width.
      After the block name comes the size of the grid: 12x6 means 12 columns
@@ -161,7 +114,6 @@ url: https://github.com/fluoimlab
 github.com/fluoimlab
 :::
 
-:::note
-For collaboration, instrument access or additional information, please contact
-us using the details above.
-:::
+> [!NOTE]
+> For collaboration, instrument access or additional information, please contact
+> us using the details above.

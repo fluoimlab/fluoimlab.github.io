@@ -44,9 +44,8 @@ and without asterisks, because formatting does not work inside a caption.*
 
 *A two or three sentence summary of the post.*
 
-:::note
-*You can leave a note here, a link to the data or the author's contact.*
-:::
+> [!NOTE]
+> *You can leave a note here, a link to the data or the author's contact.*
 
 ---
 

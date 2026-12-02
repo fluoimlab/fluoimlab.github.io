@@ -13,7 +13,7 @@ hero_caption: Laser in cage system · FIL (2026)
 ## Leadership
 
 <!-- PEOPLE. Every `###` is a new person.
-     Properties: role, specialty, image, email, orcid, scholar, website, github.
+     Properties: role, affiliation, specialty, image, email, orcid, scholar, website, github.
      size — a separate photo size for this person only (optional).
      To add a photo, put the file into the team/img/ folder
      and reference it in the image: line. -->
@@ -86,7 +86,6 @@ role: Student
 specialty: *study programme · project topic*
 ::: -->
 
-:::note
-We are open to new team members. If you are a student or researcher interested
-in joining the laboratory, please get in touch!
-:::
+> [!NOTE]
+> We are open to new team members. If you are a student or researcher interested
+> in joining the laboratory, please get in touch!

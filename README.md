@@ -159,12 +159,12 @@ npx -y serve .
 файлі `index.html` є номер версії:
 
 ```html
-<link rel="icon" type="image/png" href="assets/logo.png?v=16">
-<link rel="stylesheet" href="style.css?v=16">
-<script src="script.js?v=16"></script>
+<link rel="icon" type="image/png" href="assets/logo.png?v=22">
+<link rel="stylesheet" href="style.css?v=22">
+<script src="script.js?v=22"></script>
 ```
 
-**Збільште число на одиницю** в усіх трьох рядках (`?v=17`) — і всі браузери
+**Збільште число на одиницю** в усіх трьох рядках (`?v=23`) — і всі браузери
 завантажать нові файли. Робити це потрібно **лише** після зміни `style.css`,
 `script.js` або логотипа; для редагування контенту — ні.
 
@@ -454,6 +454,7 @@ card_media_ratio: 3 / 2
 :::people
 ### Ім'я Прізвище
 role: Керівник лабораторії
+affiliation: Назва установи
 specialty: Науковий ступінь · спеціалізація
 image: img/photo.jpg
 size: 7rem
@@ -468,6 +469,10 @@ github: https://github.com/...
 ```
 
 Якщо рядка `image:` немає, замість фото буде показано ініціали.
+
+`affiliation:` — установа, де працює людина. Показується окремим рядком між
+ім'ям і `specialty:`. Рядок необов'язковий: якщо його немає, запис виглядає
+як і раніше.
 
 **Розмір фотографій.** Фото завжди **квадратне**: зображення обрізається по
 центру, тож підійде будь-який вихідний файл — і горизонтальний, і
@@ -792,15 +797,48 @@ name@lab.org
 :::
 ```
 
-### `:::note` — виділена примітка
+### Примітки та попередження (як на GitHub)
+
+Звичайна markdown-цитата, перший рядок якої — позначка в квадратних дужках.
+Це той самий синтаксис, що й на GitHub, тож файл однаково виглядає і на сайті,
+і в репозиторії.
 
 ```
-:::note
-Текст примітки.
-:::
+> [!NOTE]
+> Корисна інформація, яку варто знати навіть під час побіжного читання.
+
+> [!TIP]
+> Порада, як зробити щось краще або простіше.
+
+> [!IMPORTANT]
+> Ключова інформація, без якої не досягти мети.
+
+> [!WARNING]
+> Термінове, на що треба звернути увагу, щоб уникнути проблем.
+
+> [!CAUTION]
+> Ризики або негативні наслідки певних дій.
 ```
 
-Варіанти: `:::note warning` (червона смуга) і `:::note success` (зелена смуга).
+| Позначка | Заголовок на сайті | Колір |
+|---|---|---|
+| `[!NOTE]` | Примітка / Note | синій |
+| `[!TIP]` | Порада / Tip | зелений |
+| `[!IMPORTANT]` | Важливо / Important | фіолетовий |
+| `[!WARNING]` | Увага / Warning | жовтий |
+| `[!CAUTION]` | Обережно / Caution | червоний |
+
+Правила:
+- кожен рядок примітки починається з `>`; порожній рядок усередині — це
+  просто `>`, тоді текст розбивається на абзаци;
+- позначка має стояти **окремим першим рядком**, великими чи малими літерами —
+  неважливо;
+- заголовок береться автоматично мовою сторінки, писати його не треба;
+- цитата без позначки лишається звичайною цитатою.
+
+Старий запис `:::note` … `:::` теж ще працює і виглядає як `[!NOTE]`
+(`:::note warning` — як `[!WARNING]`), але для нових сторінок
+використовуйте синтаксис вище.
 
 > 💡 Якщо ви помилилися в назві блоку, сайт не зламається: вміст блоку буде
 > показано як звичайний текст.
@@ -854,7 +892,7 @@ hero_caption: Підпис до зображення
 ---
 
 Текст сторінки у Markdown. Можна використовувати будь-які блоки —
-:::note, :::steps, :::gallery, таблиці, зображення.
+> [!NOTE], :::steps, :::gallery, таблиці, зображення.
 ```
 
 **Крок 3.** Додайте рядок `page: sted` до потрібної картки у файлі
@@ -1645,12 +1683,12 @@ behaves the old way, browsers have to be told the file is new. That is what the
 version number in `index.html` is for:
 
 ```html
-<link rel="icon" type="image/png" href="assets/logo.png?v=16">
-<link rel="stylesheet" href="style.css?v=16">
-<script src="script.js?v=16"></script>
+<link rel="icon" type="image/png" href="assets/logo.png?v=22">
+<link rel="stylesheet" href="style.css?v=22">
+<script src="script.js?v=22"></script>
 ```
 
-**Increase the number by one** in all three lines (`?v=17`) and every browser
+**Increase the number by one** in all three lines (`?v=23`) and every browser
 will fetch the new files. This is needed **only** after `style.css`,
 `script.js` or the logo changes — never for content edits.
 
@@ -1940,6 +1978,7 @@ card_media_ratio: 3 / 2
 :::people
 ### First Last Name
 role: Director
+affiliation: Institution name
 specialty: Degree · specialisation
 image: img/photo.jpg
 size: 7rem
@@ -1954,6 +1993,10 @@ A short biography.
 ```
 
 If there is no `image:` line, the person's initials are shown instead of a photo.
+
+`affiliation:` — the person's institution. It is shown on a line of its own
+between the name and `specialty:`. The line is optional: without it the entry
+looks exactly as before.
 
 **Photo size.** A photo is always **square**: the image is cropped from the
 centre, so any source file works — landscape or portrait. The size is set in two
@@ -2279,15 +2322,48 @@ name@lab.org
 :::
 ```
 
-### `:::note` — highlighted note
+### Notes and warnings (as on GitHub)
+
+An ordinary markdown quote whose first line is a marker in square brackets.
+This is the same syntax GitHub uses, so the file looks the same on the site
+and in the repository.
 
 ```
-:::note
-Note text.
-:::
+> [!NOTE]
+> Useful information that users should know, even when skimming content.
+
+> [!TIP]
+> Helpful advice for doing things better or more easily.
+
+> [!IMPORTANT]
+> Key information users need to know to achieve their goal.
+
+> [!WARNING]
+> Urgent info that needs immediate attention to avoid problems.
+
+> [!CAUTION]
+> Advises about risks or negative outcomes of certain actions.
 ```
 
-Variants: `:::note warning` (red bar) and `:::note success` (green bar).
+| Marker | Title on the site | Colour |
+|---|---|---|
+| `[!NOTE]` | Note / Примітка | blue |
+| `[!TIP]` | Tip / Порада | green |
+| `[!IMPORTANT]` | Important / Важливо | purple |
+| `[!WARNING]` | Warning / Увага | yellow |
+| `[!CAUTION]` | Caution / Обережно | red |
+
+Rules:
+- every line of the note starts with `>`; an empty line inside is just `>`,
+  which splits the text into paragraphs;
+- the marker must be **the first line on its own**; upper or lower case
+  does not matter;
+- the title is added automatically in the page's language — do not write it;
+- a quote without a marker stays an ordinary quote.
+
+The old `:::note` … `:::` form still works and looks like `[!NOTE]`
+(`:::note warning` looks like `[!WARNING]`), but use the syntax above for
+new pages.
 
 > 💡 If you misspell a block name nothing breaks: its content is displayed as
 > ordinary text.
@@ -2341,7 +2417,7 @@ hero_caption: Image caption
 ---
 
 Page text in Markdown. You can use any block —
-:::note, :::steps, :::gallery, tables, images.
+> [!NOTE], :::steps, :::gallery, tables, images.
 ```
 
 **Step 3.** Add the line `page: sted` to the relevant card in
