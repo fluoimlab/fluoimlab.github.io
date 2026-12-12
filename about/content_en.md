@@ -112,6 +112,10 @@ fil@kau.edu.ua
 ### GitHub
 url: https://github.com/fluoimlab
 github.com/fluoimlab
+
+### Laboratory page on the KAU website
+url: https://kau.edu.ua/research/labs/fluorescence-imaging
+Lab page
 :::
 
 > [!NOTE]

@@ -731,7 +731,11 @@
           '</figcaption>'
         : '';
 
-      return '<figure class="figure-item">' + mediaBox + caption + '</figure>';
+      /* `size:` — the width of this illustration (for example 30rem). It never
+         grows past the column; without the line the image fills the column. */
+      var size = cssLength(p.size);
+      return '<figure class="figure-item' + (size ? ' figure-sized' : '') + '"' +
+        (size ? ' style="--figure-size:' + esc(size) + '"' : '') + '>' + mediaBox + caption + '</figure>';
     }).join('');
 
     return '<div class="figures figures-' + esc(columns) + '">' + figures + '</div>';

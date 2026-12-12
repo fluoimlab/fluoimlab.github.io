@@ -3,7 +3,7 @@ eyebrow: Послуги
 title: L-SPIM
 subtitle: Об'ємна візуалізація великих фіксованих зразків.
 hero_image: img/spim.jpg
-hero_caption: Світловий лист у розчині FITC · FIL
+hero_caption: Світлова площина у розчині FITC · FIL
 ---
 
 > [!NOTE]
@@ -14,6 +14,7 @@ hero_caption: Світловий лист у розчині FITC · FIL
 image: img/spim_v0/l_spim_v0.jpg
 source: https://github.com/fluoimlab/SPIM-Im
 source_label: Репозиторій проєкту на GitHub
+size: 60rem
 :::
 
 ## Що таке L-SPIM

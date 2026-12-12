@@ -1426,6 +1426,13 @@ a.gallery-media:focus-visible .gallery-open { opacity: 1; }
 .figure-media[style*="--ratio"] { aspect-ratio: var(--ratio); }
 .figure-media[style*="--ratio"] img { height: 100%; object-fit: contain; }
 
+/* With `size:` the illustration (image and caption) has that width, but
+   never more than its column. */
+.figure-sized {
+  width: min(100%, var(--figure-size));
+  justify-self: start;
+}
+
 a.figure-media { transition: opacity var(--transition); }
 a.figure-media:hover { opacity: 0.88; }
 

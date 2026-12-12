@@ -133,7 +133,11 @@ fluoimlab.github.io/
 python3 -m http.server 8000
 ```
 
-Потім відкрийте у браузері адресу http://localhost:8000
+Потім відкрийте у браузері адресу:
+
+```bash
+http://localhost:8000
+```
 
 Щоб зупинити сервер — натисніть `Ctrl + C` у терміналі.
 
@@ -159,12 +163,12 @@ npx -y serve .
 файлі `index.html` є номер версії:
 
 ```html
-<link rel="icon" type="image/png" href="assets/logo.png?v=22">
-<link rel="stylesheet" href="style.css?v=22">
-<script src="script.js?v=22"></script>
+<link rel="icon" type="image/png" href="assets/logo.png?v=23">
+<link rel="stylesheet" href="style.css?v=23">
+<script src="script.js?v=23"></script>
 ```
 
-**Збільште число на одиницю** в усіх трьох рядках (`?v=23`) — і всі браузери
+**Збільште число на одиницю** в усіх трьох рядках (`?v=24`) — і всі браузери
 завантажать нові файли. Робити це потрібно **лише** після зміни `style.css`,
 `script.js` або логотипа; для редагування контенту — ні.
 
@@ -570,6 +574,7 @@ source_label: Nature Methods, 2024
 | `source_label` | як назвати джерело; без нього показується домен |
 | `link` | окрема адреса, яка відкриється після кліку на саму ілюстрацію |
 | `ratio` | співвідношення рамки, наприклад `1/1` або `4/3` |
+| `size` | ширина ілюстрації разом із підписом, наприклад `30rem`; без рядка — на всю ширину колонки |
 | `alt` | опис для програм читання з екрана; без нього береться заголовок |
 
 Заголовок після `###` стає назвою ілюстрації, текст під властивостями —
@@ -598,6 +603,24 @@ image: img/right.png
 | `:::figures 3` | три поряд |
 
 На вузьких екранах вони самі стають одна під одною.
+
+**Розмір ілюстрації.** Рядок `size:` задає ширину ілюстрації разом із підписом:
+
+```
+:::figures
+### Схема установки
+image: img/scheme.png
+size: 30rem
+:::
+```
+
+- `1rem` — це розмір звичайного тексту (16 пікселів), тож `30rem` ≈ 480 пікселів.
+  Можна писати й `480px` або просто число `480` (це пікселі).
+- Висота підбирається сама, пропорції зображення зберігаються.
+- Ширина ніколи не перевищує колонку: у ряду з двох чи трьох ілюстрацій
+  `size:` може лише зменшити ілюстрацію, а на телефоні вона сама стиснеться
+  до ширини екрана.
+- Ілюстрація з `size:` вирівнюється по лівому краю, як і текст сторінки.
 
 > **Порада.** Якщо зображення мають різні пропорції, підписи під ними не
 > вирівняються. Додайте кожній ілюстрації однаковий рядок `ratio:` — рамки
@@ -1683,12 +1706,12 @@ behaves the old way, browsers have to be told the file is new. That is what the
 version number in `index.html` is for:
 
 ```html
-<link rel="icon" type="image/png" href="assets/logo.png?v=22">
-<link rel="stylesheet" href="style.css?v=22">
-<script src="script.js?v=22"></script>
+<link rel="icon" type="image/png" href="assets/logo.png?v=23">
+<link rel="stylesheet" href="style.css?v=23">
+<script src="script.js?v=23"></script>
 ```
 
-**Increase the number by one** in all three lines (`?v=23`) and every browser
+**Increase the number by one** in all three lines (`?v=24`) and every browser
 will fetch the new files. This is needed **only** after `style.css`,
 `script.js` or the logo changes — never for content edits.
 
@@ -2094,6 +2117,7 @@ The caption of the illustration. It may run over several sentences and use
 | `source_label` | how to name the source; without it the domain is shown |
 | `link` | a separate address opened when the illustration itself is clicked |
 | `ratio` | the shape of the frame, for example `1/1` or `4/3` |
+| `size` | the width of the illustration with its caption, for example `30rem`; without the line it fills the column |
 | `alt` | description for screen readers; the title is used when absent |
 
 The heading after `###` becomes the name of the illustration, and the text
@@ -2123,6 +2147,25 @@ Caption.
 | `:::figures 3` | three side by side |
 
 On narrow screens they stack automatically.
+
+**Illustration size.** The `size:` line sets the width of the illustration
+together with its caption:
+
+```
+:::figures
+### Setup scheme
+image: img/scheme.png
+size: 30rem
+:::
+```
+
+- `1rem` is the size of ordinary text (16 pixels), so `30rem` ≈ 480 pixels.
+  You can also write `480px` or just the number `480` (pixels).
+- The height follows automatically; the proportions of the image are kept.
+- The width never exceeds the column: in a row of two or three illustrations
+  `size:` can only make an illustration smaller, and on a phone it shrinks to
+  the screen width by itself.
+- An illustration with `size:` is aligned to the left, like the page text.
 
 > **Tip.** If the images have different proportions, their captions will not
 > line up. Give every illustration the same `ratio:` line — the frames then

@@ -14,6 +14,7 @@ hero_caption: Light sheet in FITC solution · FIL
 image: img/spim_v0/l_spim_v0.jpg
 source: https://github.com/fluoimlab/SPIM-Im
 source_label: GitHub repo of the project
+size: 60rem
 :::
 
 ## What is L-SPIM

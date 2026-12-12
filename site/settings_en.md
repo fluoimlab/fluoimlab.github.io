@@ -84,13 +84,6 @@ image: img/kai_logo.png
 size: 4.5rem
 :::
 
-<!-- ЛОГОТИПИ ОРГАНІЗАЦІЙ-ПАРТНЕРІВ / PARTNER ORGANISATION LOGOS.
-     Другий рядок логотипів під першим. Той самий формат, інший відтінок тла.
-     A second row of logos under the first one. Same format, different shade.
-     Заповніть назви й приберіть рядки коментаря нижче.
-     Fill in the names and remove the comment lines below to show the row. -->
-
-
 :::collaborators
 ### Bogomoletz Institute of Physiology
 url: https://biph.kiev.ua/en/Main_Page
@@ -100,6 +93,11 @@ size: 6rem
 ### Schmalhausen Institute of Zoology
 url: https://www.izan.kiev.ua/eng/index.htm
 image: img/shiz.jpeg
+size: 6rem
+
+### Department of Biochemistry and Biotechnology, Vasyl Stefanyk Carpathian National University
+url: https://kbb.cnu.edu.ua/en/
+image: img/cnu_biochem.jpg
 size: 6rem
 :::
 

@@ -14,6 +14,13 @@ page: service-spim
 
 Volumetric imaging of a large fixed samples on the L-SPIM system
 
+### Widefield Fluorescence Imaging
+tag: Fluorescence Imaging
+image: img/wide_beads.jpeg
+page: service-wide-im
+
+Multichannel widefield fluorescence imaging of fixed samples on the Wide-Im upright microscope (under construction)
+
 ### Optical Clearing
 tag: Sample Processing
 image: img/clearing.JPG
