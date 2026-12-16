@@ -11,7 +11,7 @@ hero_caption: Green fluorescence beads sample · Smartphone photo through the oc
 
 :::figures
 ### Leica DM RXA2 frame
-image: img/wide_im/frame_0.jpeg
+image: img/wide_im/frame_1.jpeg
 source: https://github.com/fluoimlab/Wide-Im
 source_label: GitHub repo of the project
 size: 30rem
@@ -27,9 +27,10 @@ Upright widefield epifluorescence microscope built on a Leica DM RXA2 frame. The
 | Objectives             | 10x 0.40, 20x 0.70, 40x 1.25, 63x 1.40               |
 | Excitation wavelengths | 405 nm, 488 nm, 540 nm                               |
 | Emission filter cubes  | A (UV/Blue), I3 (Blue/Green), N2.1 (Green/Red)       |
-| Camera                 | PointGrey Grasshopper 3 (GS3-U3-23S6M-C), monochrome |
-| Camera pixel size      | 5.86 μm                                              |
-| Control software       | Micro-Manager, pymmcore-plus, napari-micromanager    |
+| Camera                 | Basler Ace 2R Pro (a2A5320-23umPRO), monochrome      |
+| Sensor                 | Sony IMX542 CMOS, 5320x3032 px (16.1 Mpx), 14.58x8.31 mm |
+| Camera pixel size      | 2.74 μm                                              |
+| Control software       | Micro-Manager, pymmcore-plus, pymmcore-gui           |
 
 ### Objectives
 
@@ -46,7 +47,7 @@ Upright widefield epifluorescence microscope built on a Leica DM RXA2 frame. The
 |:-:|:-:|:-:|
 | Violet/DAPI | 390 nm | DAPI, Hoechst |
 | Cyan/GFP | 475 nm | FITC, GFP, Alexa 488 |
-| Green/Cy3 | 542 nm | TRITC, RFP/mCherry, Alexa 555 |
+| Green/Cy3 | 542 nm | TRITC, RFP, Alexa 555 |
 | Red/Cy5 | 632 nm | Alexa 633 |
 
 :::figures

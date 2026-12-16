@@ -11,7 +11,7 @@ hero_caption: Зразок зелених флуоресцентних мікр�
 
 :::figures
 ### Шасі Leica DM RXA2
-image: img/wide_im/frame_0.jpeg
+image: img/wide_im/frame_1.jpeg
 source: https://github.com/fluoimlab/Wide-Im
 source_label: Репозиторій проєкту на GitHub
 size: 30rem
@@ -27,9 +27,10 @@ size: 30rem
 | Об'єктиви               | 10x 0.40, 20x 0.70, 40x 1.25, 63x 1.40               |
 | Довжини хвиль збудження | 405 нм, 488 нм, 540 нм                               |
 | Кубики фільтрів         | A (UV/Blue), I3 (Blue/Green), N2.1 (Green/Red)       |
-| Камера                  | PointGrey Grasshopper 3 (GS3-U3-23S6M-C), монохромна |
-| Розмір пікселя камери   | 5,86 мкм                                             |
-| Програмне забезпечення  | Micro-Manager, pymmcore-plus, napari-micromanager    |
+| Камера                  | Basler Ace 2R Pro (a2A5320-23umPRO), монохромна      |
+| Сенсор                  | Sony IMX542 CMOS, 5320x3032 пікс. (16,1 Мпікс), 14,58x8,31 мм |
+| Розмір пікселя камери   | 2,74 мкм                                             |
+| Програмне забезпечення  | Micro-Manager, pymmcore-plus, pymmcore-gui           |
 
 ### Об'єктиви
 
@@ -46,7 +47,7 @@ size: 30rem
 |:-:|:-:|:-:|
 | Violet/DAPI | 390 нм | DAPI, Hoechst |
 | Cyan/GFP | 475 нм | FITC, GFP, Alexa 488 |
-| Green/Cy3 | 542 нм | TRITC, RFP/mCherry, Alexa 555 |
+| Green/Cy3 | 542 нм | TRITC, RFP, Alexa 555 |
 | Red/Cy5 | 632 нм | Alexa 633 |
 
 :::figures
